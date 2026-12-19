@@ -196,26 +196,23 @@ PY
 
 模拟器用裁剪后保留的权重比例表示 vTrust：
 
-\[
-vTrust_i=
-\frac{\sum_j W'_{ij}}{\sum_j W_{ij}}
-\]
+$$
+\mathrm{vTrust}_i = \frac{\sum_j W'_{ij}}{\sum_j W_{ij}}
+$$
 
 A 的全部权重都被裁掉，因此：
 
-\[
-vTrust_A=0
-\]
+$$
+\mathrm{vTrust}_A = 0
+$$
 
 随后，模拟器用下面的简化关系计算分红：
 
-\[
-D_i=
-\frac{S_i\times vTrust_i}
-{\sum_k S_k\times vTrust_k}
-\]
+$$
+D_i = \frac{S_i \times \mathrm{vTrust}_i}{\sum_k S_k \times \mathrm{vTrust}_k}
+$$
 
-其中 \(S_i\) 是验证者的质押占比。
+其中 $S_i$ 是验证者的质押占比。
 
 本次异常场景中：
 
