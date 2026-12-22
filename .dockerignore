@@ -1,0 +1,22 @@
+# 构建上下文为仓库根目录：排除教学钱包、凭证与本机环境。
+.venv/
+.localnet/
+__pycache__/
+*.pyc
+.env
+*.pem
+*.key
+wallets/
+.bittensor/
+.git/
+solutions/
+
+# 同时覆盖嵌套目录与环境配置副本。
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/wallets/
+**/.bittensor/
