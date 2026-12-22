@@ -52,17 +52,23 @@ PATTERNS = {
 
 # ---------------------------------------------------------------- 提取逻辑
 def extract_field(field: str, text: str) -> str:
-    m = None
-    for p in PATTERNS.get(field, []):
-        m = re.search(p, text)
-        if m:
-            break
-    return m.group(1).strip()
+    for pattern in PATTERNS.get(field, []):
+        match = re.search(pattern, text)
+        if match:
+            return match.group(1).strip()
+    return ""
 
 
 def make_evidence(field: str, value: str, text: str) -> str:
-    return f"{field}：{value}"
+    if not value:
+        return ""
 
+    for match in re.finditer(r"[^。！？\n]+[。！？]?", text):
+        sentence = match.group(0)
+        if value in sentence:
+            return sentence
+
+    return ""
 
 def extract_local(text: str, fields: list) -> Tuple[Dict[str, str], Dict[str, str], str]:
     data, quotes = {}, {}
