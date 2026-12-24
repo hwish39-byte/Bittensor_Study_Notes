@@ -1,0 +1,56 @@
+# 本地教学链：数据库、钱包、注册回执、评分状态与运行日志
+.localnet/
+
+# Bittensor 钱包与私钥（也覆盖嵌套目录）
+.bittensor/
+wallets/
+hotkeys/
+coldkey
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 环境凭证；允许提交不含真实凭证的配置模板
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Python 虚拟环境、字节码与工具缓存
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Node.js 与 PM2 本地运行产物
+node_modules/
+.pm2/
+npm-debug.log*
+
+# 日志与进程状态
+logs/
+*.log
+*.log.*
+*.pid
+*.pid.lock
+
+# 系统与编辑器临时文件
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+~$*
